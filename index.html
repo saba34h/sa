@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Saba Belachew | Portfolio | Mizan Tepi University</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fafc;
+      color: #1e293b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header & Nav */
+    header {
+      background: white;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #2d6a4f, #1b4d3e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #334155;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: #2d6a4f;
+    }
+
+    /* Buttons & sections */
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid #e9eef3;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 48px;
+      height: 3px;
+      background: #2d6a4f;
+      border-radius: 4px;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-badge {
+      background: #e9f5ef;
+      color: #2d6a4f;
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+    .hero-highlight {
+      color: #2d6a4f;
+      border-bottom: 2px solid #a7f3d0;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: #475569;
+      margin: 1.2rem 0 1.8rem;
+      max-width: 550px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 0.9rem;
+    }
+    .btn-primary {
+      background: #2d6a4f;
+      color: white;
+      border: 1px solid #2d6a4f;
+    }
+    .btn-primary:hover {
+      background: #1f543e;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      background: white;
+    }
+    .btn-outline:hover {
+      border-color: #2d6a4f;
+      color: #2d6a4f;
+      transform: translateY(-2px);
+    }
+    .hero-avatar {
+      flex: 0.8;
+      text-align: center;
+    }
+    .hero-avatar img {
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+    }
+    .hero-avatar img:hover {
+      transform: scale(1.02);
+    }
+
+    /* About card */
+    .about-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+      border: 1px solid #eef2f6;
+    }
+    .about-text p {
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      color: #2d3a4b;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .skill-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 24px;
+      text-align: center;
+      transition: 0.2s;
+      border: 1px solid #eef2f8;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .skill-card i {
+      font-size: 2.2rem;
+      color: #2d6a4f;
+      margin-bottom: 1rem;
+    }
+    .skill-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+    .skill-card p {
+      color: #5b6e8c;
+      font-size: 0.9rem;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .project-item {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: 0.25s ease;
+      border: 1px solid #edf2f7;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+    }
+    .project-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+      border-color: #d4e6dd;
+    }
+    .project-img {
+      background: #eef3f0;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2d6a4f;
+      font-size: 2.8rem;
+    }
+    .project-info {
+      padding: 1.5rem;
+    }
+    .project-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .project-info p {
+      color: #4a5b7a;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .tech-tag {
+      background: #eef2ff;
+      color: #2d6a4f;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-right: 0.6rem;
+      margin-top: 0.3rem;
+      transition: 0.2s;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .tech-tag:hover {
+      background: #2d6a4f;
+      color: white;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    /* Modal styles for full project details */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0.2s, opacity 0.2s;
+    }
+    .modal-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .modal-container {
+      background: white;
+      max-width: 550px;
+      width: 90%;
+      border-radius: 32px;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+      overflow: hidden;
+      animation: modalFadeIn 0.3s ease;
+    }
+    @keyframes modalFadeIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-header {
+      background: #2d6a4f;
+      color: white;
+      padding: 1.2rem 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.6rem;
+      cursor: pointer;
+      transition: 0.2s;
+      line-height: 1;
+    }
+    .modal-close:hover {
+      transform: scale(1.1);
+    }
+    .modal-body {
+      padding: 1.8rem;
+      color: #1e293b;
+    }
+    .modal-body p {
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .modal-body ul {
+      margin-left: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .modal-body li {
+      margin: 0.5rem 0;
+    }
+    .modal-body strong {
+      color: #2d6a4f;
+    }
+    /* Contact */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .contact-info {
+      flex: 1;
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem;
+      border: 1px solid #eef2f6;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+    .contact-detail i {
+      width: 40px;
+      height: 40px;
+      background: #e9f5ef;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #2d6a4f;
+    }
+    .detail-text a {
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .detail-text a:hover {
+      color: #2d6a4f;
+      text-decoration: underline;
+    }
+    .contact-social {
+      margin-top: 1.5rem;
+    }
+    .contact-social a {
+      display: inline-flex;
+      background: #f1f5f9;
+      width: 38px;
+      height: 38px;
+      border-radius: 30px;
+      align-items: center;
+      justify-content: center;
+      color: #2d6a4f;
+      margin-right: 0.8rem;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .contact-social a:hover {
+      background: #2d6a4f;
+      color: white;
+    }
+    .status-message {
+      margin-top: 1rem;
+      padding: 0.7rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .status-success {
+      background: #e0f2e9;
+      color: #1e6f3f;
+      border-left: 3px solid #2d6a4f;
+    }
+    .status-error {
+      background: #ffe6e5;
+      color: #b91c1c;
+      border-left: 3px solid #b91c1c;
+    }
+    .id-section {
+      margin-top: 1.2rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 0.9rem;
+      color: #2c3e50;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      color: #6c7a91;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1.2rem;
+        margin-top: 0.5rem;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .section-title {
+        font-size: 1.5rem;
+      }
+      .hero-avatar img {
+        width: 160px;
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">Saba<span style="color:#2d6a4f;">.</span>Belachew</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero / Home section -->
+  <section id="home">
+    <div class="container hero">
+      <div class="hero-content">
+        <span class="hero-badge"><i class="fas fa-graduation-cap"></i> Mizan Tepi University – Tepi Campus</span>
+        <h1>Hi, I'm Saba <span class="hero-highlight">Belachew</span><br>2nd Year IT Student</h1>
+        <p class="hero-desc">Curious builder, aspiring entrepreneur, and lover of clean code. I turn challenges into growth — one line of C++ and one HTML element at a time.</p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary"><i class="fas fa-arrow-down"></i> See my work</a>
+          <a href="#contact" class="btn btn-outline"><i class="fas fa-comment"></i> Let's connect</a>
+        </div>
+      </div>
+      <div class="hero-avatar">
+        <img src="image.jpg" alt="Saba Belachew - profile" height="200px" width="200px" onerror="this.onerror=null; this.src='https://via.placeholder.com/200x200?text=Saba';">
+      </div>
+    </div>
+  </section>
+
+  <!-- About / My story -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">My story</h2>
+      <div class="about-card">
+        <div class="about-text">
+          <p><strong>My name is Saba</strong>, and my story is one of growth, determination, and learning. From a young age, I was curious about the world around me and always eager to understand how things work. I grew up with simple beginnings, but big dreams, and a strong desire to create a better future for myself.</p>
+          <p>During my childhood, I learned important values such as hard work, patience, and resilience. Life wasn’t always easy, but those challenges helped shape my mindset and made me stronger. They taught me to stay focused, keep moving forward, and believe in my ability to succeed.</p>
+          <p>Now as a 2nd‑year student at <strong>Mizan Tepi University, Tepi Campus</strong>, I’m diving into Internet Programming, data structures, and C++. I genuinely love learning — whether it’s a new framework, a weird algorithm, or just a smarter way to solve a problem. Creativity, responsibility, and teamwork drive me every single day.</p>
+          <p>Outside of coding? You’ll find me reading, hanging out with friends, or exploring random new skills. My big dream? To keep learning, start something of my own as an entrepreneur, and build a future that actually helps my community. Not just for me — for the people around me.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">What I bring to the table</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <i class="fab fa-html5"></i>
+          <h3>HTML & CSS</h3>
+          <p>Semantic markup, responsive layouts, and design systems. I craft human‑friendly interfaces.</p>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-code-branch"></i>
+          <h3>Data Structures</h3>
+          <p>Arrays, linked lists, stacks, trees — efficiency and logic at the core of problem solving.</p>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-code"></i>
+          <h3>C++ Programming</h3>
+          <p>Object‑oriented design, algorithms, and memory management. I love building from scratch.</p>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-users"></i>
+          <h3>Teamwork & Creativity</h3>
+          <p>Collaborative mindset, brainstorming, and turning ideas into real projects that matter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects section: with clickable tech tags that show full information -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Hands‑on projects</h2>
+      <div class="projects-grid">
+        <div class="project-item">
+          <div class="project-img"><i class="fas fa-laptop-code"></i></div>
+          <div class="project-info">
+            <h3>Personal Portfolio Website</h3>
+            <p>Responsive personal info website built with HTML/CSS to showcase my journey, skills, and coursework. mobile friendly, and highlights my story as an IT student.</p>
+            <!-- Clickable tech tags: HTML5 and CSS3 => show full details modal -->
+            <span class="tech-tag" data-project="portfolio"><i class="fab fa-html5"></i> HTML5</span>
+            <span class="tech-tag" data-project="portfolio"><i class="fab fa-css3-alt"></i> CSS3</span>
+            <p style="font-size:0.75rem; margin-top:0.8rem; color:#5a6e8a;"><i class="fas fa-mouse-pointer"></i> Click the tech badges above to explore full project details</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Overlay for full project info -->
+  <div id="projectModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3><i class="fas fa-folder-open"></i> Portfolio Deep Dive</h3>
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBodyContent">
+        <!-- dynamic content will be injected here -->
+        <p><strong>✨ Personal Portfolio Website – Full Breakdown</strong></p>
+        <p>This website is my digital resume and project hub, built completely from scratch using semantic HTML5 and modern CSS3. It reflects my personality as an IT student passionate about web dev.</p>
+        <ul>
+          <li><strong>Tech Stack:</strong> HTML5 (semantic tags, forms, accessibility), CSS3 (Flexbox, Grid, animations, custom variables)</li>
+          <li><strong>Responsive Design:</strong> Optimized for all screen sizes, from desktop to mobile, with flexible layouts.</li>
+          <li><strong>Interactive Features:</strong> Smooth scroll navigation, working contact form with validation, hover effects, and modal popups for project details.</li>
+          <li><strong>Human-Centered Story:</strong> Detailed About section sharing personal growth, plus contact section with functional email/phone links.</li>
+          <li><strong>Learning outcomes:</strong> Practiced UI/UX principles, implemented a pure front-end messaging system (simulated), and deepened understanding of web accessibility.</li>
+        </ul>
+        <p>This portfolio is continuously evolving — next updates will include JavaScript interactivity and blog posts about my university journey at Mizan Tepi University.</p>
+        <p><i class="fas fa-check-circle" style="color:#2d6a4f;"></i> Clicking HTML5 or CSS3 reveals this detailed technical insight!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Section with fully working form -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Let's connect</h2>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <p style="margin-bottom: 1rem;">I’d love to hear from you — whether it’s a group project, a tech chat, or just saying hi. Here’s how to reach me:</p>
+          <div class="contact-detail">
+            <i class="fas fa-envelope"></i>
+            <span class="detail-text"><a href="mailto:sababelachew@gmail.com">sababelachew@gmail.com</a></span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-phone-alt"></i>
+            <span class="detail-text"><a href="tel:+251954759247">0954759247</a></span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-id-card"></i>
+            <span class="detail-text">ID: 8909/17</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-users"></i>
+            <span class="detail-text">Section: B</span>
+          </div>
+          <div class="contact-social">
+            <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+          <div class="id-section">
+            <i class="fas fa-map-marker-alt" style="margin-right: 0.5rem; color:#2d6a4f;"></i> Tepi Campus, Mizan Tepi University, Ethiopia
+          </div>
+        </div>
+
+        <div style="flex:1; background: white; border-radius: 28px; padding: 1.8rem; border:1px solid #eef2f6;">
+          <h3 style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fas fa-paper-plane"></i> Send a quick note</h3>
+          <form id="contactForm" action="#" method="post">
+            <input type="text" id="senderName" placeholder="Your name" required style="width:100%; padding: 12px; margin-bottom: 12px; border-radius: 40px; border: 1px solid #d1dbe8; background: #fefefe; outline: none; transition:0.2s;">
+            <input type="email" id="senderEmail" placeholder="Email address" required style="width:100%; padding: 12px; margin-bottom: 12px; border-radius: 40px; border: 1px solid #d1dbe8;">
+            <textarea id="senderMsg" rows="3" placeholder="Say hi or ask about IP projects..." required style="width:100%; padding: 12px; border-radius: 24px; border: 1px solid #d1dbe8; margin-bottom: 12px; font-family: inherit;"></textarea>
+            <button type="submit" class="btn btn-primary" style="cursor:pointer; border:none; width:auto;"><i class="fas fa-message"></i> Send message →</button>
+            <div id="formStatus" class="status-message" style="display: none;"></div>
+          </form>
+          <p style="font-size:0.7rem; margin-top:1rem; color:#7e8aa2;"><i class="fas fa-laptop"></i> IP course project – messages are demo-sent, I'll reply soon!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Saba | IP Project</p>
+    <p style="margin-top: 0.5rem; font-size: 0.75rem;">2nd year | Mizan Tepi University, Tepi Campus</p>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    // 1) Contact form functionality (same as before, fully working)
+    const form = document.getElementById('contactForm');
+    const statusDiv = document.getElementById('formStatus');
+    
+    function showStatus(message, isError = false) {
+      statusDiv.style.display = 'block';
+      statusDiv.textContent = message;
+      statusDiv.className = 'status-message ' + (isError ? 'status-error' : 'status-success');
+      setTimeout(() => {
+        if (statusDiv) statusDiv.style.display = 'none';
+      }, 5000);
+    }
+
+    function resetFormFields() {
+      const nameInput = document.getElementById('senderName');
+      const emailInput = document.getElementById('senderEmail');
+      const msgInput = document.getElementById('senderMsg');
+      if (nameInput) nameInput.value = '';
+      if (emailInput) emailInput.value = '';
+      if (msgInput) msgInput.value = '';
+    }
+    
+    if (form) {
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const message = document.getElementById('senderMsg').value.trim();
+        
+        if (!name) { showStatus('✏️ Please enter your name before sending.', true); return; }
+        if (!email) { showStatus('📧 Please provide your email address.', true); return; }
+        const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+        if (!emailPattern.test(email)) { showStatus('⚠️ Enter a valid email address.', true); return; }
+        if (!message) { showStatus('💬 Message cannot be empty.', true); return; }
+        
+        console.log(`Message from ${name} (${email}): ${message}`);
+        showStatus(`✨ Thanks ${name}! Your message has been sent to Saba. I'll get back to you soon. ✨`, false);
+        resetFormFields();
+        
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-check"></i> Sent!';
+        setTimeout(() => { if (submitBtn) submitBtn.innerHTML = originalText; }, 2000);
+      });
+    }
+    
+    // 2) Modal functionality: show full project details when clicking on HTML5 or CSS3 tags
+    const modal = document.getElementById('projectModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const techTags = document.querySelectorAll('.tech-tag');
+    
+    function openModal() {
+      if (modal) {
+        modal.classList.add('active');
+        // optional: prevent body scroll
+        document.body.style.overflow = 'hidden';
+      }
+    }
+    
+    function closeModal() {
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+    
+    // attach click event to each tech tag
+    if (techTags.length > 0) {
+      techTags.forEach(tag => {
+        tag.addEventListener('click', function(e) {
+          e.preventDefault();
+          // ensure modal content is already present in DOM; we can enrich if needed but the modal body already contains full info
+          // Optionally adjust content based on project, but we have static detailed info anyway.
+          openModal();
+        });
+      });
+    }
+    
+    // close modal when clicking on close button
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener('click', closeModal);
+    }
+    
+    // close modal when clicking on overlay background
+    if (modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+    }
+    
+    // Close with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+    
+    // Extra enhancement: ensure contact details are fully interactive (mailto, tel)
+    // Also ensure smooth scroll behavior from navbar
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId !== '#') {
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
+s
